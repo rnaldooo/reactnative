@@ -1,31 +1,24 @@
 import { StyleSheet } from 'react-native';
 import { theme } from '../../global/styles/theme';
+
 export const styles = StyleSheet.create({
   container: {
     width: '100%',
-    height: 56,
+    height: 64,
     backgroundColor: theme.colors.primary,
     borderRadius: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 5,
-  },
-  title: {
-    flex: 1,
-    color: theme.colors.heading,
-    fontSize: 25,
-    textAlign: 'center',
+    marginTop: 14,
   },
   iconWrapper: {
-    width: 56,
-    height: 56,
+    width: 64,
+    height: 64,
     justifyContent: 'center',
     alignItems: 'center',
     borderRightWidth: 1,
     borderColor: theme.colors.line,
   },
-  icon: {
-    width: 24,
-    height: 18,
-  },
+  icon: { color: theme.colors.highlight },
+  title: { flex: 1, color: theme.colors.heading, fontSize: 20, fontWeight: '600', textAlign: 'center' },
 });

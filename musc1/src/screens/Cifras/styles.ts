@@ -1,0 +1,50 @@
+import { StyleSheet } from 'react-native';
+import { theme } from '../../global/styles/theme';
+
+export const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: theme.colors.backgroundColor },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.backgroundColor,
+    padding: 24,
+  },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 6 },
+  back: { paddingHorizontal: 12, paddingVertical: 4 },
+  backText: { color: theme.colors.heading, fontSize: 32 },
+  title: { flex: 1, color: theme.colors.heading, fontSize: 20, fontWeight: 'bold' },
+  toolbar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+  },
+  btn: {
+    backgroundColor: theme.colors.card,
+    borderRadius: 6,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  iconBtn: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, gap: 2 },
+  badge: { color: '#ffb347', fontSize: 12, fontWeight: 'bold' },
+  btnPrimary: { backgroundColor: theme.colors.primary },
+  btnDisabled: { opacity: 0.4 },
+  btnText: { color: theme.colors.heading, fontSize: 15 },
+  key: { color: theme.colors.chord, fontSize: 16, fontWeight: 'bold', paddingHorizontal: 6 },
+  content: { paddingHorizontal: 12, paddingBottom: 40 },
+  line: { color: theme.colors.text, fontFamily: theme.mono },
+  chordLine: { color: theme.colors.chord, fontWeight: 'bold' },
+  editor: {
+    flex: 1,
+    minWidth: '100%',
+    color: theme.colors.text,
+    fontFamily: theme.mono,
+    backgroundColor: theme.colors.card,
+    padding: 12,
+  },
+  note: { color: theme.colors.muted, fontSize: 12, paddingHorizontal: 12, paddingBottom: 6 },
+  error: { color: theme.colors.heading, fontSize: 16, marginBottom: 16, textAlign: 'center' },
+});

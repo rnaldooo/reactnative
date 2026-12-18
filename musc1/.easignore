@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+web-build/
+/cifras/
+/cifras_txt/
+/_backup_original/
+*.jks
+*.keystore

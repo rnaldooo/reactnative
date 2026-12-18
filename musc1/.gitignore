@@ -9,6 +9,20 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
+*.keystore
+*.apk
+*.aab
+.env
+.env.*
+credentials.json
+google-services.json
+/android
+/ios
+/builds/
+/cifras/
+/cifras_txt/
+/_backup_original/
+assets/_gameplay_antigo/
 
 # macOS
 .DS_Store

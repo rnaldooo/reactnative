@@ -2,40 +2,30 @@ import { StyleSheet } from 'react-native';
 import { theme } from '../../global/styles/theme';
 
 export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  container: { flex: 1, backgroundColor: theme.colors.backgroundColor },
+  gear: {
+    position: 'absolute',
+    top: 12,
+    right: 16,
+    zIndex: 2,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255,255,255,0.12)',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: theme.colors.backgroundColor,
   },
-
-  image: {
-    width: '100%',
-    height: 360,
-  },
-
-  content: {
-    marginTop: -40,
-    paddingHorizontal: 50,
-  },
-
-  title: {
-    color: theme.colors.heading,
-    textAlign: 'center',
-    fontSize: 40,
-    marginBottom: 16,
-  },
-
+  gearIcon: { color: theme.colors.highlight },
+  image: { width: '100%', height: 300 },
+  content: { flex: 1, paddingHorizontal: 40, marginTop: -30, alignItems: 'center' },
+  title: { color: theme.colors.heading, fontSize: 44, fontWeight: 'bold', textAlign: 'center' },
   subtitle: {
     color: theme.colors.heading,
-    fontSize: 15,
-    marginBottom: 64,
+    fontSize: 17,
     textAlign: 'center',
+    lineHeight: 28,
+    marginTop: 8,
+    marginBottom: 24,
   },
+  version: { color: theme.colors.heading, fontSize: 15, textAlign: 'center', marginTop: 32 },
 });
-
-//backgroundColor: "red",
-//input: {
-// height: 50,
-// width: 200,
-// borderBottomWidth: 2,

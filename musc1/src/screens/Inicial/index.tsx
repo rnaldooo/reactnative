@@ -1,66 +1,42 @@
-import React, { useState, Component, ComponentProps } from "react";
+import React from 'react';
+import { ActivityIndicator, Image, Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { MenuButton } from '../../components/MenuButton';
+import { styles } from './styles';
 
-// prettier-ignore
-import {Platform, StyleSheet, Text, View, Button,  Image,  StatusBar} from 'react-native';
-import { ButtonIcon } from "../../components/ButtonIcon";
-import logo from "../../assets/Warframe-logo.png";
-//let logo = require('../../assets/logo.png');
-import { styles } from "./styles";
+type Props = {
+  loading: boolean;
+  onBook: () => void;
+  onSettings: () => void;
+};
 
-//var RNFS = require("react-native-fs");
-//import * as RNFS from "react-native-fs";
+export const VERSAO = '2026/12/08';
 
-const RNFS = require("react-native-fs");
-
-export function aaaa() {
-  // get a list of files and directories in the main bundle
-  RNFS.readDir(RNFS.MainBundlePath) // On Android, use "RNFS.DocumentDirectoryPath" (MainBundlePath is not defined)
-    .then((result) => {
-      console.log("GOT RESULT", result);
-
-      // stat the first file
-      return Promise.all([RNFS.stat(result[0].path), result[0].path]);
-    })
-    .then((statResult) => {
-      if (statResult[0].isFile()) {
-        // if we have a file, read it
-        return RNFS.readFile(statResult[1], "utf8");
-      }
-
-      return "no file";
-    })
-    .then((contents) => {
-      // log the file contents
-      console.log(contents);
-    })
-    .catch((err) => {
-      console.log(err.message, err.code);
-    });
-}
-
-export function Inicial() {
+/** Tela inicial: escolhe entre o Livro de Músicas e as Configurações. */
+export function Inicial({ loading, onBook, onSettings }: Props) {
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor="transparent"
-        translucent
-      />
+      <TouchableOpacity style={styles.gear} onPress={onSettings} hitSlop={12}>
+        <Ionicons name="settings-sharp" size={26} color={styles.gearIcon.color} />
+      </TouchableOpacity>
 
-      <Image source={logo} style={styles.image} resizeMode="stretch" />
+      <Image source={require('../../assets/logo-igreja.png')} style={styles.image} resizeMode="stretch" />
+
       <View style={styles.content}>
-        <Text style={styles.title}>Warframe inventario{"\n"}</Text>
-        <Text style={styles.subtitle}>{"\n"}v.01</Text>
-        <ButtonIcon title="Warframe" />
-        <ButtonIcon title="Armas" />
+        <Text style={styles.title}>Igreja</Text>
+        <Text style={styles.subtitle}>Música e Cifras{'\n'}† Cristão †</Text>
+
+        {loading ? (
+          <ActivityIndicator size="large" color="#fff" style={{ marginTop: 24 }} />
+        ) : (
+          <>
+            <MenuButton title="Livro de Músicas" icon="open-book" onPress={onBook} />
+            <MenuButton title="Configurações" icon="tools" onPress={onSettings} />
+          </>
+        )}
+
+        <Text style={styles.version}>Versão: {VERSAO}</Text>
       </View>
     </View>
   );
 }
-
-// † Cristão †
-//onChangeText={(value) => console.log(value)}
-//TextInput
-//<TextInput style={styles.input} onChangeText={setText} />
-//<Text> {text} </Text>
-//const [text, setText] = useState("† Cristão †");
